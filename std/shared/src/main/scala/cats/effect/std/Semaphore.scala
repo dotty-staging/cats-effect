@@ -191,8 +191,8 @@ object Semaphore {
                       case State(permits, waiting) =>
                         // both hold correctly even if the Request gets canceled
                         // after having been fulfilled
-                        val permitsAcquiredSoFar = n - waiting.find(_ sameAs req).foldMap(_.n)
-                        val waitingNow = waiting.filterNot(_ sameAs req)
+                        val permitsAcquiredSoFar = n - waiting.find(_.sameAs(req)).foldMap(_.n)
+                        val waitingNow = waiting.filterNot(_.sameAs(req))
                         // releaseN is commutative, the separate Ref access is ok
                         State(permits, waitingNow) -> releaseN(permitsAcquiredSoFar)
                     }.flatten
