@@ -101,12 +101,12 @@ class IOSuite extends BaseScalaCheckSuite with DisciplineSuite with IOPlatformSu
 
   ticked("error handling - orElse must return other if previous IO Fails") { implicit ticker =>
     case object TestException extends RuntimeException
-    assertCompleteAs(IO.raiseError[Int](TestException) orElse IO.pure(42), 42)
+    assertCompleteAs(IO.raiseError[Int](TestException).orElse(IO.pure(42)), 42)
   }
 
   ticked("error handling - Return current IO if successful") { implicit ticker =>
     case object TestException extends RuntimeException
-    assertCompleteAs(IO.pure(42) orElse IO.raiseError[Int](TestException), 42)
+    assertCompleteAs(IO.pure(42).orElse(IO.raiseError[Int](TestException)), 42)
   }
 
   ticked("error handling - adaptError is a no-op for a successful effect") { implicit ticker =>

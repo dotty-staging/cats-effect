@@ -1975,7 +1975,7 @@ object IO extends IOCompanionPlatform with IOLowPriorityImplicits with TuplePara
 
   protected class IOSemigroupK extends SemigroupK[IO] {
     final override def combineK[A](a: IO[A], b: IO[A]): IO[A] =
-      a orElse b
+      a.orElse(b)
   }
 
   implicit def alignForIO: Align[IO] = _alignForIO
