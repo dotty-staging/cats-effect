@@ -1623,7 +1623,7 @@ private object IOFiber {
                 var i = 0
                 while (i < len) {
                   val ref = hashtable(i)
-                  if (ref.isInstanceOf[_ => _]) {
+                  if (ref.isInstanceOf[? => ?]) {
                     val cb = ref.asInstanceOf[Throwable => Unit]
                     cb(t)
                   }
